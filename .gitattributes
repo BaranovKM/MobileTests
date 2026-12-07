@@ -1,0 +1,23 @@
+# Защита чувствительных данных и персональной информации(ФИО, номера телефонов)
+# Предотвращение индексации зашифрованных файлов LLM-инструментами
+# не показывает diff для этих файлов и не обрабатывает их как текстовые (меньше шансов случайно прочитать)
+test-data/*.enc.json -diff -text
+test-data/*.json -diff -text
+
+# Автоматическое определение типов файлов
+*.java text diff
+*.xml text
+*.yml text
+*.yaml text
+*.json text
+*.properties text
+*.sh text eol=lf
+*.bat text eol=crlf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.apk binary
