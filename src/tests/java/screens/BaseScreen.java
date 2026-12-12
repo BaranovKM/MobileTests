@@ -1,0 +1,128 @@
+package screens;
+
+import config.AppiumDriverManager;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
+import io.appium.java_client.android.AndroidDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.time.Duration;
+
+import org.junit.jupiter.api.Assertions;
+
+/**
+ * Базовый класс для всех Screen Objects.
+ * Предоставляет общие методы для взаимодействия с UI:
+ * - Ожидания (explicit waits)
+ * - Клики и ввод текста
+ * - Свайпы и скриншоты
+ * - Клавиша Back/Enter
+ * - Chain pattern для fluent interface
+ * Все Screen Objects наследуются от BaseScreen.
+ */
+public abstract class BaseScreen {
+
+    //TODO fix driver initialization
+    protected final AndroidDriver driver = AppiumDriverManager.getDriver();
+
+    private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration SHORT_TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration LONG_TIMEOUT = Duration.ofSeconds(60);
+
+    protected MobileElement waitForVisible(By locator) {
+        return waitForVisible(locator, DEFAULT_TIMEOUT);
+    }
+
+    protected MobileElement waitForVisible(By locator, Duration timeout) {
+        return driver.wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    protected MobileElement waitForClickable(By locator) {
+        return waitForClickable(locator, DEFAULT_TIMEOUT);
+    }
+
+    protected MobileElement waitForClickable(By locator, Duration timeout) {
+        return driver.wait.until(ExpectedConditions.elementToBeClickable(locator));
+    }
+
+    protected void waitForAbsent(By locator) {
+        driver.wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
+    }
+
+    protected BaseScreen click(By locator) {
+        waitForClickable(locator).click();
+        return this;
+    }
+
+    protected BaseScreen type(By locator, String text) {
+        WebElement field = waitForVisible(locator);
+        field.clear();
+        field.sendKeys(text);
+        return this;
+    }
+
+
+    protected boolean isVisible(By locator) {
+        try {
+            return waitForVisible(locator, SHORT_TIMEOUT).isDisplayed();
+        } catch (NoSuchElementException e) {
+            return false;
+        }
+    }
+
+    protected BaseScreen pressBack() {
+        driver.perform(java.util.List.of(
+            new KeyEvent(AndroidKey.BACK)
+        ));
+        return this;
+    }
+
+    protected BaseScreen pressEnter() {
+        driver.perform(java.util.List.of(
+            new KeyEvent(AndroidKey.ENTER)
+        ));
+        return this;
+    }
+
+    protected BaseScreen swipeUp() {
+        int height = driver.manage().window().getSize().height;
+        int width = driver.manage().window().getSize().width;
+        
+        driver.swipe(width / 2, height * 3 / 4, width / 2, height / 4, 500);
+        return this;
+    }
+
+    protected BaseScreen swipeDown() {
+        int height = driver.manage().window().getSize().height;
+        int width = driver.manage().window().getSize().width;
+        
+        driver.swipe(width / 2, height / 4, width / 2, height * 3 / 4, 500);
+        return this;
+    }
+
+    protected String getText(By locator) {
+        return waitForVisible(locator).getText();
+    }
+
+    protected boolean containsText(By locator, String expectedText) {
+        return getText(locator).contains(expectedText);
+    }
+
+    public void assertTextOnScreen(String text) {
+        String pageSource = driver.getPageSource();
+        Assertions.assertTrue(pageSource.contains(text),
+            "Ожидался текст \"" + text + "\" на экране, но не найден.");
+    }
+
+    public void waitForSeconds(int seconds) {
+        try {
+            Thread.sleep(seconds * 1000L);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Ожидание прервано", e);
+        }
+    }
+}
