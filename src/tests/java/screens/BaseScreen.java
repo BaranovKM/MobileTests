@@ -125,4 +125,15 @@ public abstract class BaseScreen {
             throw new RuntimeException("Ожидание прервано", e);
         }
     }
+
+    //TODO replace on waitForVisible
+    public BaseScreen waitForDisplayed() {
+        driver.wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("android.view.ViewGroup")));
+        return this;
+    }
+
+    //TODO replace on waitForVisible
+    public BaseScreen waitUntilLoaded() {
+        return waitForDisplayed();
+    }
 }

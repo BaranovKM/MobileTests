@@ -16,6 +16,7 @@ public class BaseSteps {
 
     @Then("Отображается главный экран")
     public void shouldSeeHomeScreen() {
+        //TODO implement wait
         homeScreen.waitForDisplayed();
         AllureHelper.addScreenshot("Главный экран");
     }

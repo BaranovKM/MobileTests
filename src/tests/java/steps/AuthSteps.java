@@ -150,4 +150,14 @@ public class AuthSteps extends BaseSteps {
     public void loadingScreenDisplayed() {
         assertTrue(loginScreen.isLoadingScreenDisplayed(), "Загрузочный экран не отображается");
     }
+
+    @When("Пользователь авторизован в приложении")
+    public void userAuthorized() {
+        enterPhone();
+        enterCardNumber();
+        clickLoginButton();
+        enterOTPCode();
+        //TODO implement waiting
+        homeScreen.waitUntilLoaded();
+    }
 }
