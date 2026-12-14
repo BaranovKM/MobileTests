@@ -45,12 +45,24 @@ public class CardsScreen extends BaseScreen {
     }
 
     public CardDetailScreen selectCard(int index) {
-        java.util.List<WebElement> cards = driver.findElements(CARD_ITEM);
+        java.util.List<MobileElement> cards = driver.findElements(CARD_ITEM);
         if (index >= cards.size()) {
             throw new IllegalArgumentException("Card index out of range: " + index);
         }
         cards.get(index).click();
         return new CardDetailScreen();
+    }
+
+    public CardDetailScreen selectCardByMaskedNumber(String maskedNumber) {
+        java.util.List<MobileElement> cards = driver.findElements(CARD_ITEM);
+        for (MobileElement card : cards) {
+            String cardMaskedNumber = card.findElement(CARD_NUMBER_MASKED).getText();
+            if (cardMaskedNumber.endsWith(maskedNumber)) {
+                card.click();
+                return new CardDetailScreen();
+            }
+        }
+        throw new IllegalArgumentException("Card with number ending in " + maskedNumber + " not found");
     }
 
     public CardSettingsScreen clickCardSettings() {
@@ -79,7 +91,7 @@ public class CardsScreen extends BaseScreen {
      * @return true если статус активен
      */
     public boolean isCardActive(int index) {
-        java.util.List<WebElement> statuses = driver.findElements(CARD_STATUS);
+        java.util.List<MobileElement> statuses = driver.findElements(CARD_STATUS);
         if (index >= statuses.size()) {
             return false;
         }

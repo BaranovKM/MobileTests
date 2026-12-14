@@ -3,13 +3,10 @@ package steps;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.qameta.allure.Step;
 import screens.cards.CardsScreen;
 import screens.cards.details.CardDetailScreen;
 import screens.cards.history.CardHistoryScreen;
 import utils.AllureHelper;
-
-import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Step definitions для работы с картами.
@@ -40,7 +37,6 @@ public class CardsSteps {
 
     @When("Переход в рублевую карту")
     public void navigateToRublesCard() {
-        // TODO: get card from user config
         cardsScreen.selectCard(0);
         cardDetailScreen.waitUntilLoaded();
     }
@@ -48,29 +44,21 @@ public class CardsSteps {
     @Then("Отображаются детали карты")
     public void cardDetailsDisplayed() {
         cardDetailScreen.waitForDisplayed();
-        // TODO: implement card details assertions
+        cardDetailScreen.checkBalance();
+        cardDetailScreen.checkLast4Digits();
+        cardDetailScreen.checkPaymentSystem();
+        cardDetailScreen.checkCardHolder();
+        cardDetailScreen.checkTopUpButton();
+        cardDetailScreen.checkTransferButton();
+        cardDetailScreen.checkBlockButton();
+        cardDetailScreen.checkTransactionsButton();
         AllureHelper.addScreenshot("Детали карты");
     }
 
     @When("Выбирается карта {cardKey}")
     public void selectCard(String cardKey) {
-        // TODO: implement select card by cardKey
-    }
-
-    @And("Отображается баланс карты")
-    public void checkCardBalance() {
-        String balance = cardDetailScreen.getBalance();
-        // TODO: assert balance
-    }
-
-    @And("Отображается текущий баланс для каждой карты")
-    public void checkCurrentBalanceForEachCard() {
-        // TODO: assert balance
-    }
-
-    @Step("Баланс обновлён в реальном времени")
-    public void balanceUpdatedInRealtime() {
-        AllureHelper.addScreenshot("Обновление баланса");
+        cardsScreen.selectCardByMaskedNumber(cardKey);
+        cardDetailScreen.waitUntilLoaded();
     }
 
     // ===== BLOCK/UNBLOCK STEPS =====
@@ -82,18 +70,18 @@ public class CardsSteps {
 
     @And("Подтверждается блокировка карты")
     public void confirmCardLock() {
-        //TODO click confirm
+        cardDetailScreen.clickConfirm();
+        //TODO add confirmation with OTP code
     }
 
     @Then("Отображается сообщение Карта заблокирована")
-    public void seeCardBlockedMessage() {
-        //TODO assert message
-        AllureHelper.addScreenshot("Карта заблокирована");
+    public void checkCardBlockedMessage() {
+        cardDetailScreen.checkCardMessage("Карта заблокирована");
     }
 
     @And("Статус карты обновлён на BLOCKED")
     public void cardStatusUpdatedToBlocked() {
-        //TODO assert status in UI
+        cardDetailScreen.checkCardStatus("BLOCKED");
     }
 
     @And("Статус карты в БД обновлён на BLOCKED")
@@ -108,17 +96,18 @@ public class CardsSteps {
 
     @And("Подтверждается разблокировка карты")
     public void confirmCardUnlock() {
-        //TODO click confirm
+        cardDetailScreen.clickConfirm();
+        //TODO add confirmation with OTP code
     }
 
     @Then("Отображается сообщение Карта разблокирована")
     public void checkCardUnblockedMessage() {
-        //TODO assert message
+        cardDetailScreen.checkCardMessage("Карта разблокирована");
     }
 
     @And("Статус карты обновлён на ACTIVE")
     public void cardStatusUpdatedToActive() {
-        //TODO assert status in UI
+        cardDetailScreen.checkCardStatus("ACTIVE");
     }
 
     @And("Статус карты в БД обновлён на ACTIVE")
@@ -168,30 +157,25 @@ public class CardsSteps {
     @Then("Отображаются детали операции по карте")
     public void transactionDetailsDisplayed() {
         cardHistoryScreen.waitTransactionDetailsLoaded();
+        cardHistoryScreen.tapFirstTransaction();
+        cardHistoryScreen.checkTransactionCategory();
+        cardHistoryScreen.checkTransactionDateTime();
+        cardHistoryScreen.checkTransactionAmount();
         AllureHelper.addScreenshot("Детали транзакции");
-
-        //TODO add check for :
-//        И Отображается категория операции
-//        И Отображается дата и время операции
-//        И Отображается сумма операции
     }
 
     @And("Отображается категория операции")
     public void transactionCategoryDisplayed() {
-        String category = cardHistoryScreen.getTransactionCategory();
-        //TODO add check for category
+        cardHistoryScreen.checkTransactionCategory();
     }
 
     @And("Отображается дата и время операции")
     public void transactionDateTimeDisplayed() {
-        String dateTime = cardHistoryScreen.getTransactionDateTime();
-        //TODO add check for timestamp
+        cardHistoryScreen.checkTransactionDateTime();
     }
 
     @And("Отображается сумма операции")
     public void transactionAmountDisplayed() {
-        String amount = cardHistoryScreen.getTransactionAmount();
-        //TODO add check for amount
-
+        cardHistoryScreen.checkTransactionAmount();
     }
 }
