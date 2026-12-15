@@ -109,11 +109,20 @@ public class HomeScreen extends BaseScreen {
 
     /**
      * Проверяет что главный экран отображается.
-     * 
+     *
      * @return true если экран виден
      */
     public boolean isDisplayed() {
         //TODO change locator on main screen title
         return isVisible(WELCOME_MESSAGE);
+    }
+
+    /**
+     * Переход на экран переводов
+     *
+     * @return TransferScreen (следующий экран)
+     */
+    public TransferScreen navigateToTransfersScreen() {
+        return clickTransfer();
     }
 }

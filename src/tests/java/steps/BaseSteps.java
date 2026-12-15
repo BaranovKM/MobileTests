@@ -39,8 +39,7 @@ public class BaseSteps {
 
     @And("Нажимается кнопка Продолжить")
     public void clickContinue() {
-        //TODO refactoring : use click from homeScreen
-        loginScreen.clickContinue();
+        homeScreen.clickContinue();
     }
 
     @And("Ожидание (\\d+) секунд")

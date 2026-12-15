@@ -14,10 +14,18 @@ public class HomeSteps extends BaseSteps {
 
     private CardsScreen cardsScreen = new CardsScreen();
 
+    // ===== NAVIGATION STEPS =====
     @When("Переход на экран карт")
     public void navigateToCardsScreen() {
-        homeScreen.clickCards();
-        cardsScreen.waitUntilLoaded();
-        AllureHelper.addScreenshot("Экран карт");
+        homeScreen.clickCards()
+                .waitUntilLoaded();
     }
+
+
+    @When("Переход на экран переводов")
+    public void navigateToTransfersScreen() {
+        homeScreen.navigateToTransfersScreen()
+                .waitUntilLoaded();
+    }
+
 }

@@ -28,6 +28,10 @@ public abstract class BaseScreen {
     //TODO fix driver initialization
     protected final AndroidDriver driver = AppiumDriverManager.getDriver();
 
+    // Common locators
+    protected static final By CONTINUE_BUTTON = By.xpath("//android.widget.TextView[@text='Продолжить' or @text='Continue']");
+    protected static final By CONFIRM_BUTTON = By.xpath("//android.widget.TextView[@text='Подтвердить' or @text='Confirm']");
+
     private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
     private static final Duration SHORT_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration LONG_TIMEOUT = Duration.ofSeconds(60);
@@ -135,5 +139,29 @@ public abstract class BaseScreen {
     //TODO replace on waitForVisible
     public BaseScreen waitUntilLoaded() {
         return waitForDisplayed();
+    }
+
+    /**
+     * Нажимает кнопку "Продолжить" на текущем экране.
+     * Ищет кнопку по тексту "Продолжить" или "Continue".
+     *
+     * @return this (для chain pattern)
+     */
+    public BaseScreen clickContinue() {
+        waitForClickable(CONTINUE_BUTTON);
+        click(CONTINUE_BUTTON);
+        return this;
+    }
+
+    /**
+     * Нажимает кнопку "Подтвердить" на текущем экране.
+     * Ищет кнопку по тексту "Подтвердить" или "Confirm".
+     *
+     * @return this (для chain pattern)
+     */
+    public BaseScreen clickConfirm() {
+        waitForClickable(CONFIRM_BUTTON);
+        click(CONFIRM_BUTTON);
+        return this;
     }
 }
