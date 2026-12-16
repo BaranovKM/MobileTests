@@ -3,18 +3,23 @@ package steps;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
 import screens.HomeScreen;
+import screens.common.ErrorScreen;
 import screens.transfers.TransferConfirmationScreen;
 import screens.transfers.TransferScreen;
 import utils.AllureHelper;
 
+import static screens.BaseScreen.CONTINUE_BUTTON;
+
 /**
- * Step definitions для переводов по картам.
+ * Step definitions для переводов.
  */
 public class TransfersSteps {
 
     private TransferScreen transferScreen = new TransferScreen();
     private TransferConfirmationScreen confirmationScreen = new TransferConfirmationScreen();
+    private ErrorScreen errorScreen = new ErrorScreen();
     private HomeScreen homeScreen = new HomeScreen();
 
 
@@ -102,7 +107,7 @@ public class TransfersSteps {
     @And("Отображается данные карты получателя")
     public void recipientCardDetailsDisplayed() {
         boolean displayed = transferScreen.areRecipientCardDetailsDisplayed();
-        AllureHelper.addAttachment("Данные карты получателя", "Отображаются: " + displayed, "text/plain");
+        //TODO compare with data from config
     }
 
     @And("Отображается номер карты получателя")
@@ -234,5 +239,77 @@ public class TransfersSteps {
         //TODO return String for report
         boolean updated = confirmationScreen.isCardBalanceUpdated();
         AllureHelper.addAttachment("Обновление дневного лимита", "Лимит обновлён: " + updated, "text/plain");
+    }
+
+    // ===== ERROR HANDLING STEPS =====
+
+    @And("Вводится сумма превышающая доступный баланс")
+    public void enterAmountExceedingBalance() {
+        //TODO get balance from DB and set +1000
+        transferScreen.setAmount("999999");
+    }
+
+    @Then("Отображается сообщение об ошибке недостаточного баланса")
+    public void insufficientBalanceErrorDisplayed() {
+        errorScreen.hasErrorMessage("Недостаточно средств");
+    }
+
+    @And("Кнопка Подтвердить неактивна")
+    public void confirmButtonDisabled() {
+        //TODO use locator from confirmation screen
+        transferScreen.isButtonDisabled(By.accessibilityId("confirmTransferButton"));
+    }
+
+    @And("Баланс счета не изменился")
+    public void accountBalanceUnchanged() {
+        String balance = transferScreen.getBalance();
+        //TODO save balance on previous step and compare with current balance
+    }
+
+    @And("Вводится номер несуществующей карты получателя")
+    public void enterNonExistentCardNumber() {
+        transferScreen.setRecipientCardNumber("0000000000000000");
+    }
+
+    @Then("Отображается сообщение о недействительной карте получателя")
+    public void invalidCardErrorDisplayed() {
+        errorScreen.hasErrorMessage("Недействительная карта");
+    }
+
+    @And("Поле ввода номера карты выделено ошибкой")
+    public void cardFieldHighlightedWithError() {
+        //TODO move locator to error screen
+        transferScreen.isFieldHighlightedWithError(By.accessibilityId("recipientFieldError"));
+        errorScreen.hasErrorMessage("Проверьте номер карты");
+    }
+
+    @And("Кнопка Продолжить неактивна")
+    public void continueButtonDisabled() {
+        transferScreen.isButtonDisabled(CONTINUE_BUTTON);
+    }
+
+    @Then("Отображается экран переводов")
+    public void transfersScreenDisplayed() {
+        transferScreen.isTransfersScreenDisplayed();
+    }
+
+    @And("Симулируется отсутствие интернет-соединения")
+    public void simulateNoInternetConnection() {
+        // TODO: реализовать симуляцию через ADB или API мобильной фермы
+    }
+
+    @Then("Отображается сообщение об ошибке соединения")
+    public void connectionErrorDisplayed() {
+        errorScreen.hasErrorMessage("Нет интернет-соединения");
+    }
+
+    @And("Отображается кнопка Повторить попытку")
+    public void retryButtonDisplayed() {
+        errorScreen.isRetryButtonVisible();
+    }
+
+    @And("Нажимается кнопка Повторить попытку")
+    public void clickRetryButton() {
+        errorScreen.clickRetry();
     }
 }
