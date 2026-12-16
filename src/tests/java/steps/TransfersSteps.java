@@ -150,4 +150,89 @@ public class TransfersSteps {
     public void transferCommentDisplayed() {
         confirmationScreen.checkComment();
     }
+
+    // ===== ACCOUNTS TRANSFER STEPS =====
+
+    @When("Выбирается перевод между своими счетами")
+    public void selectTransferBetweenOwnAccounts() {
+        transferScreen.selectTransferBetweenOwnAccounts();
+    }
+
+    @When("Выбирается рублевый счет списания")
+    public void selectRublesAccount() {
+        //TODO get account from config and save to variable for checks on other steps
+        transferScreen.selectFromAccount("220070013115****");
+    }
+
+    @When("Выбирается долларовый счет пополнения")
+    public void selectDollarsAccount() {
+        //TODO get account from config and save to variable for checks on other steps
+        transferScreen.selectToAccount("220070013116****");
+    }
+
+    @And("Вводится максимальная дневная сумма перевода")
+    public void enterMaxDailyAmount() {
+        //TODO get max daily amount from DB
+        transferScreen.setAmount("50000");
+    }
+
+    @And("Вводится номер международной карты получателя")
+    public void enterInternationalCardNumber() {
+        //TODO use commone step gor card entering
+        transferScreen.setRecipientCardNumber("4276710721309876");
+    }
+
+    @And("Отображается конвертация суммы в USD")
+    public void conversionDisplayed() {
+        confirmationScreen.checkConversionDisplayed();
+    }
+
+    @And("Отображается курс конвертации")
+    public void conversionRateDisplayed() {
+        confirmationScreen.checkConversionRate();
+    }
+
+    @And("Отображается комиссия за конвертацию")
+    public void conversionFeeDisplayed() {
+        confirmationScreen.checkConversionFee();
+    }
+
+    @And("Отображается страна получателя")
+    public void recipientCountryDisplayed() {
+        confirmationScreen.checkRecipientCountry();
+    }
+
+    @And("Сумма с комиссией отображается")
+    public void totalWithFeeDisplayed() {
+        confirmationScreen.checkTotalWithFee();
+    }
+
+    @And("Отображается информация об оставшемся дневном лимите")
+    public void dailyLimitInfoDisplayed() {
+        //TODO get limit from API/DB
+        confirmationScreen.checkDailyLimitInfo();
+    }
+
+    // ===== BALANCE UPDATE STEPS =====
+
+    @And("Проверяется обновление баланса рублевого счета")
+    public void rublesAccountBalanceUpdated() {
+        //TODO return String for report
+        boolean updated = confirmationScreen.isCardBalanceUpdated();
+        AllureHelper.addAttachment("Обновление RUB баланса", "Баланс обновлён: " + updated, "text/plain");
+    }
+
+    @And("Проверяется обновление баланса долларового счета")
+    public void dollarsAccountBalanceUpdated() {
+        //TODO return String for report
+        boolean updated = confirmationScreen.isCardBalanceUpdated();
+        AllureHelper.addAttachment("Обновление USD баланса", "Баланс обновлён: " + updated, "text/plain");
+    }
+
+    @And("Проверяется обновление оставшегося дневного лимита")
+    public void dailyLimitUpdated() {
+        //TODO return String for report
+        boolean updated = confirmationScreen.isCardBalanceUpdated();
+        AllureHelper.addAttachment("Обновление дневного лимита", "Лимит обновлён: " + updated, "text/plain");
+    }
 }

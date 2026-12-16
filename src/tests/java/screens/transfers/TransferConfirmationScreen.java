@@ -23,6 +23,12 @@ public class TransferConfirmationScreen extends BaseScreen {
     private static final By TRANSFER_CONFIRMATION_TITLE = By.accessibilityId("transferConfirmationTitle");
     private static final By SENDER_CARD = By.accessibilityId("senderCard");
     private static final By RECIPIENT_BANK = By.accessibilityId("recipientBank");
+    private static final By CONVERSION_RATE = By.accessibilityId("conversionRate");
+    private static final By CONVERSION_FEE = By.accessibilityId("conversionFee");
+    private static final By TOTAL_WITH_FEE = By.accessibilityId("totalWithFee");
+    private static final By COUNTRY_DISPLAY = By.accessibilityId("countryDisplay");
+    private static final By INTERNATIONAL_FEE = By.accessibilityId("internationalFee");
+    private static final By DAILY_LIMIT_INFO = By.accessibilityId("dailyLimitInfo");
     private static final By CONFIRM_BUTTON = By.accessibilityId("confirmTransferButton");
     private static final By CANCEL_BUTTON = By.accessibilityId("cancelTransferButton");
     private static final By RECIPIENT_NAME = By.accessibilityId("recipientName");
@@ -202,5 +208,59 @@ public class TransferConfirmationScreen extends BaseScreen {
     public boolean isCardBalanceUpdated() {
         // TODO: реализовать проверку баланса через API или DB
         return true;
+    }
+
+    /**
+     * Проверяет конвертацию суммы в USD.
+     */
+    public void checkConversionDisplayed() {
+        String amount = getTransferAmount();
+        Assertions.assertTrue(!amount.isEmpty(), "Сумма конвертации не пуста");
+        //TODO check displayed amount in USD by rate from API
+    }
+
+    /**
+     * Проверяет курс конвертации.
+     */
+    public void checkConversionRate() {
+        String rate = getText(CONVERSION_RATE);
+        Assertions.assertTrue(!rate.isEmpty(), "Курс конвертации не пуст");
+        //TODO check displayed RUB->USD rate by rate from API
+    }
+
+    /**
+     * Проверяет комиссию за конвертацию.
+     */
+    public void checkConversionFee() {
+        String fee = getText(CONVERSION_FEE);
+        Assertions.assertTrue(!fee.isEmpty(), "Комиссия за конвертацию не пуста");
+        //TODO check fee by data from API/DB
+    }
+
+    /**
+     * Проверяет страну получателя.
+     */
+    public void checkRecipientCountry() {
+        String country = getText(COUNTRY_DISPLAY);
+        Assertions.assertTrue(!country.isEmpty(), "Страна получателя не пуста");
+        //TODO check country by data from config
+    }
+
+    /**
+     * Проверяет сумму с комиссией.
+     */
+    public void checkTotalWithFee() {
+        String total = getText(TOTAL_WITH_FEE);
+        Assertions.assertTrue(!total.isEmpty(), "Сумма с комиссией не пуста");
+        //TODO check total amount by amount+fee
+    }
+
+    /**
+     * Проверяет оставшийся дневной лимит.
+     */
+    public void checkDailyLimitInfo() {
+        String limitInfo = getText(DAILY_LIMIT_INFO);
+        Assertions.assertTrue(!limitInfo.isEmpty(), "Информация о дневном лимите не пуста");
+        //TODO check limit info by data from DB
     }
 }
