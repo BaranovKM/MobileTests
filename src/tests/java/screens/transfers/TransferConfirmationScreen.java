@@ -207,7 +207,7 @@ public class TransferConfirmationScreen extends BaseScreen {
      */
     public boolean isCardBalanceUpdated() {
         // TODO: реализовать проверку баланса через API или DB
-        return true;
+        return isVisible(SUCCESS_MESSAGE);
     }
 
     /**

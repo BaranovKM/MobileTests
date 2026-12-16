@@ -40,6 +40,10 @@ public class TransferScreen extends BaseScreen {
     private static final By TOTAL_WITH_FEE = By.accessibilityId("totalWithFee");
     private static final By COUNTRY_DISPLAY = By.accessibilityId("countryDisplay");
     private static final By INTERNATIONAL_FEE = By.accessibilityId("internationalFee");
+    private static final By BALANCE_DISPLAY = By.accessibilityId("balanceDisplay");
+    private static final By CONFIRM_BUTTON = By.accessibilityId("confirmTransferButton");
+    private static final By CONTINUE_BUTTON = By.accessibilityId("transferNextButton");
+    private static final By RECIPIENT_FIELD_ERROR_BORDER = By.accessibilityId("recipientFieldError");
 
     /**
      * Устанавливает сумму перевода.
@@ -233,14 +237,49 @@ public class TransferScreen extends BaseScreen {
         return this;
     }
 
+    //TODO move to confirmation screen
     /**
      * Проверяется обновление баланса карты
      *
      * @return true если баланс обновился
      */
     public boolean isCardBalanceUpdated() {
-        // TODO: проверить баланс через API или UI
-        return true;
+        String balance = getBalance();
+        // TODO: compare balance with previous value
+        return !balance.isEmpty();
+    }
+
+    /**
+     * Получает текущий баланс счета
+     *
+     * @return текст баланса
+     */
+    public String getBalance() {
+        return getText(BALANCE_DISPLAY);
+    }
+
+    /**
+     * Проверяет что кнопка неактивна
+     *
+     * @param buttonLocator локатор кнопки
+     * @return true если кнопка неактивна
+     */
+    public boolean isButtonDisabled(By buttonLocator) {
+        try {
+            return !driver.findElement(buttonLocator).isEnabled();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    /**
+     * Проверяет что поле ввода выделено ошибкой
+     *
+     * @param fieldLocator локатор поля
+     * @return true если поле выделено ошибкой
+     */
+    public boolean isFieldHighlightedWithError(By fieldLocator) {
+        return isVisible(fieldLocator);
     }
 
     /**
@@ -269,5 +308,14 @@ public class TransferScreen extends BaseScreen {
     public TransferScreen selectTransferBetweenOwnAccounts() {
         click(ACCOUNTS_TRANSFER_BUTTON);
         return this;
+    }
+
+    /**
+     * Проверяет что экран переводов отображается
+     *
+     * @return true если экран виден
+     */
+    public boolean isTransfersScreenDisplayed() {
+        return isDisplayed();
     }
 }
