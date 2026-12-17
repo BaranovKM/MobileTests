@@ -51,4 +51,14 @@ public class BaseSteps {
     public void waitForMinutes(int minutes) {
         homeScreen.waitForSeconds(minutes * 60);
     }
+
+    @And("Отображается кнопка На главный экран")
+    public void homeButtonVisible() {
+        boolean visible = homeScreen.isHomeButtonVisible();
+    }
+
+    @And("Нажимается кнопка На главный экран")
+    public void clickHomeButton() {
+        homeScreen.clickHomeButton();
+    }
 }

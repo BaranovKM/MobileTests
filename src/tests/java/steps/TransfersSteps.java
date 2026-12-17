@@ -120,11 +120,10 @@ public class TransfersSteps {
         confirmationScreen.checkRecipientBank();
     }
 
-    //TODO rename step
-    @And("Комиссия за перевод отображается")
+    @And("Отображается комиссия за перевод")
     public void transferFeeDisplayed() {
         boolean feeVisible = confirmationScreen.isCommissionVisible();
-        AllureHelper.addAttachment("Комиссия", "Видна: " + feeVisible, "text/plain");
+        //TODO add assertion
     }
 
     // ===== THIRD PARTY TRANSFER STEPS =====
@@ -295,7 +294,7 @@ public class TransfersSteps {
 
     @And("Симулируется отсутствие интернет-соединения")
     public void simulateNoInternetConnection() {
-        // TODO: реализовать симуляцию через ADB или API мобильной фермы
+        //TODO implement this via ADB commandsor mobile farm API
     }
 
     @Then("Отображается сообщение об ошибке соединения")

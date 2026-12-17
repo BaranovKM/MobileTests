@@ -31,6 +31,7 @@ public abstract class BaseScreen {
     // Common locators
     protected static final By CONTINUE_BUTTON = By.xpath("//android.widget.TextView[@text='Продолжить' or @text='Continue']");
     protected static final By CONFIRM_BUTTON = By.xpath("//android.widget.TextView[@text='Подтвердить' or @text='Confirm']");
+    protected static final By HOME_BUTTON = By.xpath("//android.widget.TextView[@text='На главный экран' or @text='Home']");
 
     private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
     private static final Duration SHORT_TIMEOUT = Duration.ofSeconds(10);
@@ -163,5 +164,24 @@ public abstract class BaseScreen {
         waitForClickable(CONFIRM_BUTTON);
         click(CONFIRM_BUTTON);
         return this;
+    }
+
+    /**
+     * Проверяет что кнопка "На главный экран" отображается.
+     *
+     * @return true если кнопка видна
+     */
+    public boolean isHomeButtonVisible() {
+        return isVisible(HOME_BUTTON);
+    }
+
+    /**
+     * Нажимает кнопку "На главный экран".
+     *
+     * @return HomeScreen (следующий экран)
+     */
+    public HomeScreen clickHomeButton() {
+        click(HOME_BUTTON);
+        return new HomeScreen();
     }
 }

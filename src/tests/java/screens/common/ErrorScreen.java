@@ -102,4 +102,29 @@ public class ErrorScreen extends BaseScreen {
     public boolean isRetryButtonVisible() {
         return isVisible(RETRY_BUTTON);
     }
+
+    /**
+     * Симулирует отсутствие интернет-соединения.
+     * Использует ADB для блокировки сети.
+     */
+    public void simulateNoInternet() {
+        try {
+            Runtime.getRuntime().exec("adb shell svc data disable").waitFor();
+        } catch (Exception e) {
+            throw new RuntimeException("Не удалось симулировать отсутствие интернета", e);
+        }
+    }
+
+    /**
+     * Восстанавливает интернет-соединение.
+     * Использует ADB для разблокировки сети.
+     */
+    public void restoreInternet() {
+        try {
+            Runtime.getRuntime().exec("adb shell svc data enable").waitFor();
+            waitForSeconds(2);
+        } catch (Exception e) {
+            throw new RuntimeException("Не удалось восстановить интернет", e);
+        }
+    }
 }
