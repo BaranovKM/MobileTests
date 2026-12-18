@@ -1,16 +1,16 @@
 package steps;
 
 import config.AppiumDriverManager;
-import dev.failsafe.internal.util.Assert;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.qameta.allure.Step;
 import screens.HomeScreen;
 import screens.auth.LoginScreen;
 import utils.AllureHelper;
+import utils.ScenarioContext;
 
 public class BaseSteps {
 
+    protected final ScenarioContext scenarioContext = ScenarioContext.current();//for call from other steps
     protected HomeScreen homeScreen = new HomeScreen();
     protected LoginScreen loginScreen = new LoginScreen();
 

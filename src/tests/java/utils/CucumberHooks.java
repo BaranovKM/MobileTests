@@ -1,12 +1,11 @@
 package utils;
 
+import config.AppiumDriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.qameta.allure.Allure;
 
-import java.io.ByteArrayInputStream;
-import java.nio.charset.StandardCharsets;
 
 /**
  * Cucumber hooks для управления жизненным циклом тестов.
@@ -33,6 +32,7 @@ public class CucumberHooks {
      */
     @Before(order = 0)
     public void beforeScenario(Scenario scenario) {
+        AppiumDriverManager.createDriver();
         ScenarioContext.create();
         scenario.log("Starting scenario: " + scenario.getName());
     }
@@ -58,5 +58,6 @@ public class CucumberHooks {
             );
         }
         ScenarioContext.cleanup();
+        AppiumDriverManager.clear();
     }
 }
