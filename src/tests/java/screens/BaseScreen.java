@@ -1,6 +1,6 @@
 package screens;
 
-import config.AppiumDriverManager;
+import utils.AppiumDriverManager;
 import io.appium.java_client.android.nativekey.AndroidKey;
 import io.appium.java_client.android.nativekey.KeyEvent;
 import io.appium.java_client.android.AndroidDriver;
@@ -25,8 +25,9 @@ import org.junit.jupiter.api.Assertions;
  */
 public abstract class BaseScreen {
 
-    //TODO fix driver initialization
-    protected final AndroidDriver driver = AppiumDriverManager.getDriver();
+    protected AndroidDriver getDriver() {
+        return AppiumDriverManager.getDriver();
+    }
 
     // Common locators
     protected static final By CONTINUE_BUTTON = By.xpath("//android.widget.TextView[@text='Продолжить' or @text='Continue']");
@@ -42,7 +43,7 @@ public abstract class BaseScreen {
     }
 
     protected MobileElement waitForVisible(By locator, Duration timeout) {
-        return driver.wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        return getDriver().wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
     protected MobileElement waitForClickable(By locator) {
@@ -50,11 +51,11 @@ public abstract class BaseScreen {
     }
 
     protected MobileElement waitForClickable(By locator, Duration timeout) {
-        return driver.wait.until(ExpectedConditions.elementToBeClickable(locator));
+        return getDriver().wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
     protected void waitForAbsent(By locator) {
-        driver.wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
+        getDriver().wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
     }
 
     protected BaseScreen click(By locator) {
@@ -79,32 +80,32 @@ public abstract class BaseScreen {
     }
 
     protected BaseScreen pressBack() {
-        driver.perform(java.util.List.of(
+        getDriver().perform(java.util.List.of(
             new KeyEvent(AndroidKey.BACK)
         ));
         return this;
     }
 
     protected BaseScreen pressEnter() {
-        driver.perform(java.util.List.of(
+        getDriver().perform(java.util.List.of(
             new KeyEvent(AndroidKey.ENTER)
         ));
         return this;
     }
 
     protected BaseScreen swipeUp() {
-        int height = driver.manage().window().getSize().height;
-        int width = driver.manage().window().getSize().width;
-        
-        driver.swipe(width / 2, height * 3 / 4, width / 2, height / 4, 500);
+        int height = getDriver().manage().window().getSize().height;
+        int width = getDriver().manage().window().getSize().width;
+
+        getDriver().swipe(width / 2, height * 3 / 4, width / 2, height / 4, 500);
         return this;
     }
 
     protected BaseScreen swipeDown() {
-        int height = driver.manage().window().getSize().height;
-        int width = driver.manage().window().getSize().width;
-        
-        driver.swipe(width / 2, height / 4, width / 2, height * 3 / 4, 500);
+        int height = getDriver().manage().window().getSize().height;
+        int width = getDriver().manage().window().getSize().width;
+
+        getDriver().swipe(width / 2, height / 4, width / 2, height * 3 / 4, 500);
         return this;
     }
 
@@ -117,7 +118,7 @@ public abstract class BaseScreen {
     }
 
     public void assertTextOnScreen(String text) {
-        String pageSource = driver.getPageSource();
+        String pageSource = getDriver().getPageSource();
         Assertions.assertTrue(pageSource.contains(text),
             "Ожидался текст \"" + text + "\" на экране, но не найден.");
     }
@@ -133,7 +134,7 @@ public abstract class BaseScreen {
 
     //TODO replace on waitForVisible
     public BaseScreen waitForDisplayed() {
-        driver.wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("android.view.ViewGroup")));
+        getDriver().wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("android.view.ViewGroup")));
         return this;
     }
 

@@ -1,6 +1,6 @@
 package steps;
 
-import config.AppiumDriverManager;
+import utils.AppiumDriverManager;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import screens.HomeScreen;

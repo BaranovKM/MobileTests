@@ -1,6 +1,5 @@
 package utils;
 
-import config.AppiumDriverManager;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -58,6 +57,6 @@ public class CucumberHooks {
             );
         }
         ScenarioContext.cleanup();
-        AppiumDriverManager.clear();
+        AppiumDriverManager.quitDriver();
     }
 }
