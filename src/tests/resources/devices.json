@@ -1,0 +1,43 @@
+{
+  "devices": [
+    {
+      "name": "Samsung Galaxy S23",
+      "udid": "1234567890ABCDEF",
+      "platformVersion": "12.0",
+      "appPackage": "com.bank.mobile",
+      "appActivity": ".MainActivity",
+      "autoGrantPermissions": true,
+      "disableWindowAnimation": true,
+      "hideKeyboard": true,
+      "skipUnlock": true,
+      "newCommandTimeout": 180,
+      "adbExecTimeout": 300
+    },
+    {
+      "name": "Google Pixel 8",
+      "udid": "1234567890ABCDEF",
+      "platformVersion": "14.0",
+      "appPackage": "com.bank.mobile",
+      "appActivity": ".MainActivity",
+      "autoGrantPermissions": true,
+      "disableWindowAnimation": true,
+      "hideKeyboard": true,
+      "skipUnlock": true,
+      "newCommandTimeout": 180,
+      "adbExecTimeout": 300
+    },
+    {
+      "name": "Xiaomi Redmi Note 12",
+      "udid": "1234567890ABCDEF",
+      "platformVersion": "11.0",
+      "appPackage": "com.bank.mobile",
+      "appActivity": ".MainActivity",
+      "autoGrantPermissions": true,
+      "disableWindowAnimation": true,
+      "hideKeyboard": true,
+      "skipUnlock": true,
+      "newCommandTimeout": 180,
+      "adbExecTimeout": 300
+    }
+  ]
+}
