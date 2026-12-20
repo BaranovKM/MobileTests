@@ -1,5 +1,6 @@
 package utils;
 
+import config.DeviceOptionsFactory;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 
@@ -22,6 +23,19 @@ public class AppiumDriverManager {
 
     private static final Logger log = LoggerFactory.getLogger(AppiumDriverManager.class);
     private static final ThreadLocal<AndroidDriver> driverThreadLocal = new ThreadLocal<>();
+
+    /**
+     * Создаёт AndroidDriver и сохраняет его в ThreadLocal.
+     * Автоматически забирает устройство из {@link DevicePool} и создаёт {@link UiAutomator2Options}.
+     *
+     * @param appiumUrl URL Appium Server
+     * @return настроенный AndroidDriver
+     */
+    public static AndroidDriver createDriver(URL appiumUrl) {
+        String deviceName = DevicePool.current();
+        UiAutomator2Options options = DeviceOptionsFactory.create(deviceName);
+        return createDriver(appiumUrl, options);
+    }
 
     /**
      * Создаёт AndroidDriver и сохраняет его в ThreadLocal.
