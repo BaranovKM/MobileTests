@@ -7,6 +7,7 @@ import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
+import lombok.SneakyThrows;
 
 import static org.hamcrest.Matchers.isOneOf;
 
@@ -49,13 +50,14 @@ public abstract class BaseApi {
     /**
      * Выполняет POST-запрос с телом.
      */
-    protected ValidatableResponse post(String path, Object body) {
+    protected Response post(String path, Object body) {
         return spec.body(body)
                 .when()
                 .post(path)
                 .then()
                 .statusCode(isOneOf(200, 201))
-                .log().ifError();
+                .log().ifError()
+                .extract().response();
     }
 
     /**
@@ -98,6 +100,7 @@ public abstract class BaseApi {
     /**
      * Парсит Response в указанный тип.
      */
+    @SneakyThrows
     protected <T> T parseResponse(Response response, Class<T> clazz) {
         //TODO add PII masking
         String body = response.getBody().asString();
