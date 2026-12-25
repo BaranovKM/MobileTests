@@ -99,7 +99,7 @@ public class CardsApi extends BaseApi {
      * @return обновлённый объект карты
      */
     public Card blockCard(String cardId) {
-        Response response = post(CARDS_PATH + "/" + cardId + "/block");
+        Response response = patch(CARDS_PATH + "/" + cardId + "/block");
         return parseResponse(response, Card.class);
     }
 
@@ -110,7 +110,7 @@ public class CardsApi extends BaseApi {
      * @return обновлённый объект карты
      */
     public Card unblockCard(String cardId) {
-        Response response = post(CARDS_PATH + "/" + cardId + "/unblock");
+        Response response = patch(CARDS_PATH + "/" + cardId + "/unblock");
         return parseResponse(response, Card.class);
     }
 }

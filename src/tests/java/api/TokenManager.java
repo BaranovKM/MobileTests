@@ -66,6 +66,7 @@ public class TokenManager {
     /**
      * Возвращает текущий access-токен.
      */
+    //TODO add authorization for cases if token is not set
     public static String getAccessToken() {
         return accessToken.get();
     }

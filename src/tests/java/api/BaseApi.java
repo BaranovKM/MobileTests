@@ -1,5 +1,6 @@
 package api;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.qameta.allure.Allure;
 import io.restassured.RestAssured;
@@ -39,12 +40,13 @@ public abstract class BaseApi {
     /**
      * Выполняет GET-запрос.
      */
-    protected ValidatableResponse get(String path) {
+    protected Response get(String path) {
         return spec.when()
                 .get(path)
                 .then()
                 .statusCode(isOneOf(200))
-                .log().ifError();
+                .log().ifError()
+                .extract().response();
     }
 
     /**
@@ -61,38 +63,65 @@ public abstract class BaseApi {
     }
 
     /**
+     * Выполняет POST-запрос без тела.
+     */
+    protected Response post(String path) {
+        return spec.when()
+                .post(path)
+                .then()
+                .statusCode(isOneOf(200, 201))
+                .log().ifError()
+                .extract().response();
+    }
+
+    /**
      * Выполняет PUT-запрос с телом.
      */
-    protected ValidatableResponse put(String path, Object body) {
+    protected Response put(String path, Object body) {
         return spec.body(body)
                 .when()
                 .put(path)
                 .then()
                 .statusCode(isOneOf(200, 204))
-                .log().ifError();
+                .log().ifError()
+                .extract().response();
     }
 
     /**
      * Выполняет PATCH-запрос с телом.
      */
-    protected ValidatableResponse patch(String path, Object body) {
+    protected Response patch(String path, Object body) {
         return spec.body(body)
                 .when()
                 .patch(path)
                 .then()
                 .statusCode(isOneOf(200, 204))
-                .log().ifError();
+                .log().ifError()
+                .extract().response();
+    }
+
+    /**
+     * Выполняет PATCH-запрос без тела
+     */
+    protected Response patch(String path) {
+        return spec.when()
+                .patch(path)
+                .then()
+                .statusCode(isOneOf(200, 204))
+                .log().ifError()
+                .extract().response();
     }
 
     /**
      * Выполняет DELETE-запрос.
      */
-    protected ValidatableResponse delete(String path) {
+    protected Response delete(String path) {
         return spec.when()
                 .delete(path)
                 .then()
                 .statusCode(isOneOf(200, 202, 204))
-                .log().ifError();
+                .log().ifError()
+                .extract().response();
     }
 
     // ======================== Парсинг ========================
@@ -106,6 +135,16 @@ public abstract class BaseApi {
         String body = response.getBody().asString();
         Allure.addAttachment("API Response", "application/json", body);
         return objectMapper.readValue(body, clazz);
+    }
+
+    /**
+     * Парсит Response в указанный тип через TypeReference (для коллекций и обёрток).
+     */
+    @SneakyThrows
+    protected <T> T parseResponse(Response response, TypeReference<T> typeReference) {
+        String body = response.getBody().asString();
+        Allure.addAttachment("API Response", "application/json", body);
+        return objectMapper.readValue(body, typeReference);
     }
 
     /**
