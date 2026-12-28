@@ -62,10 +62,9 @@ public class CardsDatabase extends BaseDatabase {
     /**
      * Создаёт репозиторий карт.
      *
-     * @param connectionManager менеджер подключений
      */
-    public CardsDatabase(DatabaseConnectionManager connectionManager) {
-        super(connectionManager, DB_NAME);
+    public CardsDatabase() {
+        super(DB_NAME);
     }
 
     /**

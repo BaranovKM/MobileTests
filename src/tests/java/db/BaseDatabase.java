@@ -41,40 +41,17 @@ import java.util.Map;
 public abstract class BaseDatabase {
 
     protected final String dbName;
-    protected final DatabaseConnectionManager connectionManager;
-    protected DatabaseHelper dbHelper;
-    protected Connection connection;
 
     /**
      * Создаёт класс базы данных, регистрируя имя базы данных для последующих подключений.
      * <p>
      * Имя базы данных ({@code dbName}) должно соответствовать зарегистрированному
-     * в {@code DatabaseConnectionManager} ключу (например, {@code "default"}, {@code "user-db"}, {@code "card-db"}).
+     * в {@code DatabaseConnectionManager} ключу (например, {@code "user-db"}, {@code "card-db"}).
      *
-     * @param connectionManager менеджер подключений (HikariCP pool manager)
      * @param dbName            имя базы данных для подключений
-     * @throws IllegalArgumentException если {@code dbName} не зарегистрирован в {@code connectionManager}
      */
-    protected BaseDatabase(DatabaseConnectionManager connectionManager, String dbName) {
-        this.connectionManager = connectionManager;
+    protected BaseDatabase(String dbName) {
         this.dbName = dbName;
-    }
-
-    /**
-     * Получает подключение из пула и инициализирует {@link DatabaseHelper}.
-     * <p>
-     * Подключение берётся из {@code HikariCP} пула через {@code connectionManager}.
-     * {@code dbHelper} создаётся однократно и переиспользуется. При повторных вызовах
-     * без создания нового экземпляра класса старый {@code dbHelper} продолжает
-     * работать с текущим подключением.
-     *
-     * @throws SQLException если не удалось получить подключение из пула
-     */
-    protected void openConnection() throws SQLException {
-        connection = connectionManager.getConnection(dbName);
-        if (dbHelper == null) {
-            dbHelper = new DatabaseHelper(connection);
-        }
     }
 
     /**
@@ -82,16 +59,13 @@ public abstract class BaseDatabase {
      * <p>
      * Вызов {@code close()} на подключении из {@code HikariCP} пула не закрывает
      * физическое соединение, а возвращает его в пул для повторного использования.
-     * После вызова {@code dbHelper} и {@code connection} обнуляются.
      *
      * @throws SQLException если не удалось вернуть подключение в пул
      */
-    protected void closeConnection() throws SQLException {
+    private void closeConnection(Connection connection) throws SQLException {
         if (connection != null && !connection.isClosed()) {
             connection.close();
         }
-        dbHelper = null;
-        connection = null;
     }
 
     /**
@@ -112,11 +86,14 @@ public abstract class BaseDatabase {
      * @throws SQLException если ошибка выполнения запроса или не удалось получить подключение
      */
     protected List<Map<String, Object>> query(String sql, Object... params) throws SQLException {
+        Connection connection = null;
+        DatabaseHelper dbHelper;
         try {
-            openConnection();
+            connection = DatabaseConnectionManager.getInstance().getConnection(dbName);
+            dbHelper = new DatabaseHelper(connection);
             return dbHelper.query(sql, params);
         } finally {
-            closeConnection();
+            closeConnection(connection);
         }
     }
 
@@ -136,11 +113,14 @@ public abstract class BaseDatabase {
      * @throws SQLException если ошибка выполнения запроса или не удалось получить подключение
      */
     protected int executeUpdate(String sql, Object... params) throws SQLException {
+        Connection connection = null;
+        DatabaseHelper dbHelper;
         try {
-            openConnection();
+            connection = DatabaseConnectionManager.getInstance().getConnection(dbName);
+            dbHelper = new DatabaseHelper(connection);
             return dbHelper.executeUpdate(sql, params);
         } finally {
-            closeConnection();
+            closeConnection(connection);
         }
     }
 
@@ -163,11 +143,14 @@ public abstract class BaseDatabase {
      *         или INSERT не вернул сгенерированный ID
      */
     protected long insertAndGetId(String sql, Object... params) throws SQLException {
+        Connection connection = null;
+        DatabaseHelper dbHelper;
         try {
-            openConnection();
+            connection = DatabaseConnectionManager.getInstance().getConnection(dbName);
+            dbHelper = new DatabaseHelper(connection);
             return dbHelper.insertAndGetId(sql, params);
         } finally {
-            closeConnection();
+            closeConnection(connection);
         }
     }
 }
